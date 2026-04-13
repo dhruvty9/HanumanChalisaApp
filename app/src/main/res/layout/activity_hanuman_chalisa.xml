@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HanumanChalisaActivity">
+
+<androidx.constraintlayout.widget.ConstraintLayout 
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hanuman_orange">
+
+    <!-- Custom Header -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:id="@+id/appBarLayout"
+        android:layout_height="wrap_content"
+        android:background="@color/saffron_orange"
+        tools:ignore="MissingConstraints">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:contentInsetStart="0dp">
+    <androidx.constraintlayout.widget.ConstraintLayout
+
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:paddingHorizontal="16dp"
+        >
+
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/hanuman_logo"
+
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="Shree Hanuman Chalisa"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivLogo"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvLanguage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="En▼"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnMenu"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginEnd="12dp"/>
+
+        <ImageView
+            android:id="@+id/btnMenu"
+            android:layout_width="17dp"
+            android:layout_height="19dp"
+            android:contentDescription="Menu"
+            android:src="@drawable/ic_menu"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/white" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintTop_toBottomOf="@id/appBarLayout"
+        tools:ignore="NotSibling">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:id="@+id/tvTodayHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Today's Chaupaee"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Large Chaupaee Card -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/chaupaeeCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/pngwing"
+                android:padding="24dp"
+                app:layout_constraintTop_toBottomOf="@id/tvTodayHeader">
+
+                <TextView
+                    android:id="@+id/tvChaupaee"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="की तुम्ह हरि दासन्ह महँ कोई, मोरें हृदय प्रीति अति होई ।\nकी तुम्ह रामु दीन अनुरागी, आयहु मोहि करन बड़भागी ॥"
+                    android:textColor="#2C1B0E"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"
+                    android:lineSpacingExtra="4dp"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginTop="8dp"
+                    android:src="@drawable/ic_calendar"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvChaupaee"
+                    app:tint="@color/hanuman_orange" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/tvDashboardHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Dashboard"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/chaupaeeCard" />
+
+            <!-- Dashboard Grid -->
+            <GridLayout
+                android:id="@+id/glDashboard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:columnCount="2"
+                android:alignmentMode="alignMargins"
+                app:layout_constraintTop_toBottomOf="@id/tvDashboardHeader">
+
+                <!-- Item 1: Paath -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="80dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/button_scroll_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Paath"
+                        android:id="@+id/btnPaath"
+                        android:textColor="#2C1B0E"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="serif"
+                        android:letterSpacing="0.05"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Item 2: Bhajan -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="80dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/button_scroll_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="16dp">
+                    <TextView
+                        android:id="@+id/tvBhajan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Bhajan"
+                        android:textColor="#2C1B0E"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="serif"
+                        android:letterSpacing="0.05"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Item 3: Hindi Calander -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="80dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/button_scroll_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="16dp">
+                    <TextView
+                        android:id="@+id/tvHindiCalander"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hindi Calander"
+                        android:textColor="#2C1B0E"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="serif"
+                        android:gravity="center"
+                        android:letterSpacing="0.02"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Item 4: 108 Naam -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="80dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/button_scroll_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="16dp">
+                    <TextView
+                        android:id="@+id/tv108Naam"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="108 Naam"
+                        android:textColor="#2C1B0E"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="serif"
+                        android:letterSpacing="0.05"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Item 5: Wallpaper -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="80dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/button_scroll_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="16dp">
+                    <TextView
+                        android:id="@+id/tvWallpaper"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Wallpaper"
+                        android:textColor="#2C1B0E"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="serif"
+                        android:letterSpacing="0.05"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Item 6: Sticker -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="80dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/button_scroll_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="16dp">
+                    <TextView
+                        android:id="@+id/tvSticker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sticker"
+                        android:textColor="#2C1B0E"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="serif"
+                        android:letterSpacing="0.05"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </GridLayout>
+
+            <!-- Raam Naam Section -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/raamNaamHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:layout_constraintTop_toBottomOf="@id/glDashboard">
+
+                <TextView
+                    android:id="@+id/tvRaamNaam"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Raam Naam"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/btnWrite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/ic_calendar" 
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="4dp"
+                    android:text="Write"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/tvCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/raamNaamHeader" />
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+
+    <!-- Bottom Navigation Mockup -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#E64A19"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/white" />
+            <TextView
+                android:id="@+id/tvNavPaath"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Paath"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar" 
+                app:tint="@color/white" />
+            <TextView
+                android:id="@+id/tvNavMantra"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mantra"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/white" />
+            <TextView
+                android:id="@+id/tvNav108Naam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="108 Naam"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/white" />
+            <TextView
+                android:id="@+id/tvNavHindiCalander"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hindi Calander"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Right Drawer Content -->
+    <ScrollView
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="#99E64A19"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="32dp">
+
+            <!-- Logo -->
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_horizontal"
+                android:src="@drawable/hanuman_logo"
+                android:scaleType="centerCrop"/> 
+
+            <!-- Button -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="24dp"
+                android:background="@color/white"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="Jai Shree Ram"
+                android:textColor="#E64A19"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Dividers and Items -->
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerDashboard" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Dashboard" android:textColor="@color/white" android:textSize="16sp" />
+            
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerPaath" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Paath" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerBhajan" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Bhajan" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerHindiCalander" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Hindi Calander" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawer108Naam" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="108 Naam" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerWallpaper" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Wallpaper" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerSticker" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Sticker" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerRaamNaam" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Raam Naam" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerPrivacyPolicy" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Privacy Policy" android:textColor="@color/white" android:textSize="16sp" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.drawerlayout.widget.DrawerLayout>
