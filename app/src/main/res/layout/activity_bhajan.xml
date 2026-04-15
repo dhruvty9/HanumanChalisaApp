@@ -344,7 +344,7 @@
             <TextView android:id="@+id/navDrawerSticker" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Sticker" android:textColor="@color/white" android:textSize="16sp" />
 
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
-            <TextView android:id="@+id/navDrawerRaamNaam" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Raam Naam" android:textColor="@color/white" android:textSize="16sp" />
+            <TextView android:id="@+id/navDrawerRaamNaam" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Ram Naam" android:textColor="@color/white" android:textSize="16sp" />
 
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
             <TextView android:id="@+id/navDrawerPrivacyPolicy" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Privacy Policy" android:textColor="@color/white" android:textSize="16sp" />

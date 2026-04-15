@@ -1,5 +1,7 @@
 package com.example.hanumanchalisaapp
 
+import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -19,7 +21,7 @@ class BhajanActivity : AppCompatActivity() {
     private lateinit var tvLanguage: TextView
     private lateinit var ivMenu: ImageView
     private lateinit var tvAppTitle: TextView
-    
+
     // List Items
     private lateinit var tvItem1: TextView
     private lateinit var tvItem2: TextView
@@ -42,11 +44,16 @@ class BhajanActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // 🔥 Edge-to-edge enable
+        // 1. Edge-to-edge enable
         WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        // 2. SABSE PEHLE Layout set karein
         setContentView(R.layout.activity_bhajan)
 
-        // Initializing views
+        // 3. Status Bar Color Orange karein
+        window.statusBarColor = Color.parseColor("#FF6600")
+
+        // 4. Main Views Initialize karein
         drawerLayout = findViewById(R.id.drawerLayout)
         tvLanguage = findViewById(R.id.tvLanguage)
         ivMenu = findViewById(R.id.ivMenu)
@@ -59,6 +66,7 @@ class BhajanActivity : AppCompatActivity() {
         tvItem5 = findViewById(R.id.tvItem5)
         tvItem6 = findViewById(R.id.tvItem6)
 
+        // 5. Drawer Items Initialize karein (Directly, kyunki header nahi hai)
         navDrawerDashboard = findViewById(R.id.navDrawerDashboard)
         navDrawerPaath = findViewById(R.id.navDrawerPaath)
         navDrawerBhajan = findViewById(R.id.navDrawerBhajan)
@@ -69,21 +77,23 @@ class BhajanActivity : AppCompatActivity() {
         navDrawerRaamNaam = findViewById(R.id.navDrawerRaamNaam)
         navDrawerPrivacyPolicy = findViewById(R.id.navDrawerPrivacyPolicy)
 
+        // 6. Click Listeners set karein
+        setupDrawerClickListeners()
+
+        // 7. AppBar setup (Status bar ke niche gap ke liye)
         val appBarLayout = findViewById<View>(R.id.appBar)
-        
-        // ✅ Status bar ke niche gap (ONLY AppBar ke liye)
         ViewCompat.setOnApplyWindowInsetsListener(appBarLayout) { view, insets ->
             val statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
             view.setPadding(0, statusBarHeight, 0, 0)
             insets
         }
 
-        // ✅ Open Drawer Menu
+        // Open Drawer Menu
         ivMenu.setOnClickListener {
             drawerLayout.openDrawer(GravityCompat.END)
         }
 
-        // ✅ Language Dropdown Menu
+        // Language Dropdown Menu
         tvLanguage.setOnClickListener { view ->
             val popup = PopupMenu(this, view)
             popup.menu.add("English")
@@ -99,6 +109,53 @@ class BhajanActivity : AppCompatActivity() {
                 true
             }
             popup.show()
+        }
+    }
+
+    private fun setupDrawerClickListeners() {
+        navDrawerDashboard.setOnClickListener {
+            startActivity(Intent(this, HanumanChalisaActivity::class.java))
+            drawerLayout.closeDrawers()
+            finish()
+        }
+
+        navDrawerPaath.setOnClickListener {
+            startActivity(Intent(this, PaathActivity::class.java))
+            drawerLayout.closeDrawers()
+            finish()
+        }
+
+        navDrawer108Naam.setOnClickListener {
+            startActivity(Intent(this, OneZeroEightNaamActivity::class.java))
+            drawerLayout.closeDrawers()
+            finish()
+        }
+
+        navDrawerSticker.setOnClickListener {
+            startActivity(Intent(this, StickerActivity::class.java))
+            drawerLayout.closeDrawers()
+            finish()
+        }
+
+        navDrawerWallpaper.setOnClickListener {
+            startActivity(Intent(this, WallpaperActivity::class.java))
+            drawerLayout.closeDrawers()
+            finish()
+        }
+
+        navDrawerBhajan.setOnClickListener {
+            // Isi page par hain
+            drawerLayout.closeDrawers()
+        }
+
+        navDrawerRaamNaam.setOnClickListener {
+            // Agar Ram Naam activity hai toh:
+            // startActivity(Intent(this, RaamNaamActivity::class.java))
+            drawerLayout.closeDrawers()
+        }
+
+        navDrawerPrivacyPolicy.setOnClickListener {
+            drawerLayout.closeDrawers()
         }
     }
 

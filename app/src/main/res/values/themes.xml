@@ -4,6 +4,26 @@
         <!-- Status bar color -->
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
+
+    </style>
+    <style name="CircleImage" parent="">
+    <item name="cornerSize">50%</item>
+</style>
+
+    <!-- Drawer Item Text Style -->
+    <style name="DrawerItemStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:padding">15dp</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="DividerStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">#80FFFFFF</item> <!-- Semi-transparent white -->
     </style>
 
     <style name="Theme.HanumanChalisaApp" parent="Base.Theme.HanumanChalisaApp" />

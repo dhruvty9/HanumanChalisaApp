@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HindiCalendarActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <!-- Custom Header -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:id="@+id/appBarLayout"
+            android:layout_height="wrap_content"
+            android:background="@color/saffron_orange"
+            tools:ignore="MissingConstraints">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:contentInsetStart="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="?attr/actionBarSize"
+                    android:paddingHorizontal="16dp">
+
+                    <ImageView
+                        android:id="@+id/ivLogo"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/hanuman_logo"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:text="Hindi Calander"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/ivLogo"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvLanguage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="En▼"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/btnMenu"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:layout_marginEnd="12dp" />
+
+                    <ImageView
+                        android:id="@+id/btnMenu"
+                        android:layout_width="17dp"
+                        android:layout_height="19dp"
+                        android:contentDescription="Menu"
+                        android:src="@drawable/ic_menu"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/white" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            app:layout_constraintTop_toBottomOf="@id/appBarLayout"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="20dp"
+                android:gravity="center_horizontal">
+
+                <!-- Today Panchang Header -->
+                <TextView
+                    android:id="@+id/tvPanchangHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Today Panchang"
+                    android:textColor="#E64A19"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <!-- Panchang Details -->
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:paddingHorizontal="32dp"
+                    android:columnCount="2"
+                    android:rowCount="3"
+                    android:useDefaultMargins="true">
+
+                    <TextView
+                        android:id="@+id/tvDay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:gravity="center"
+                        android:text="Day - सोमवार"
+                        android:textColor="#E64A19"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/tvTithi"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:gravity="center"
+                        android:text="Tithi - एकादशी"
+                        android:textColor="#E64A19"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/tvNakshatra"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Nakshatra - धनिष्ठा"
+                        android:textColor="#E64A19"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/tvYoga"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Yoga - शुभ"
+                        android:textColor="#E64A19"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/tvKarana"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Karana - बव"
+                        android:textColor="#E64A19"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/tvRashi"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Rashi - कुंभ"
+                        android:textColor="#E64A19"
+                        android:textSize="16sp" />
+
+                </GridLayout>
+
+                <!-- Month Navigator -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:paddingHorizontal="32dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:weightSum="3">
+
+                    <TextView
+                        android:id="@+id/btnPrevMonth"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="&lt;"
+                        android:textColor="#E64A19"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvMonthYear"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="Apr (2026)"
+                        android:textColor="#E64A19"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnNextMonth"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="&gt;"
+                        android:textColor="#E64A19"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal"
+                    android:weightSum="7">
+
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="S" android:textColor="#2C1B0E" android:textStyle="bold" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="#2C1B0E" android:textStyle="bold" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="T" android:textColor="#2C1B0E" android:textStyle="bold" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="W" android:textColor="#2C1B0E" android:textStyle="bold" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="T" android:textColor="#2C1B0E" android:textStyle="bold" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="F" android:textColor="#2C1B0E" android:textStyle="bold" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="S" android:textColor="#2C1B0E" android:textStyle="bold" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@android:color/transparent"
+                    android:padding="2dp">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvCalendar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:overScrollMode="never"
+                        android:nestedScrollingEnabled="false"
+                        android:background="@android:color/white"/>
+                </FrameLayout>
+
+            </LinearLayout>
+        </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Right Drawer Content (Copied from HanumanChalisaActivity) -->
+    <ScrollView
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="#99E64A19"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="32dp">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_horizontal"
+                android:src="@drawable/hanuman_logo"
+                android:scaleType="centerCrop"/> 
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="24dp"
+                android:background="@color/white"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="Jai Shree Ram"
+                android:textColor="#E64A19"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerDashboard" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Dashboard" android:textColor="@color/white" android:textSize="16sp" />
+            
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerPaath" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Paath" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerBhajan" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Bhajan" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerHindiCalander" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Hindi Calander" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawer108Naam" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="108 Naam" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerWallpaper" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Wallpaper" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerSticker" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Sticker" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerRaamNaam" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Raam Naam" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView android:id="@+id/navDrawerPrivacyPolicy" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Privacy Policy" android:textColor="@color/white" android:textSize="16sp" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.drawerlayout.widget.DrawerLayout>

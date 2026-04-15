@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="70dp"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@drawable/bg_calendar_cell_stroke"> <!-- Har box mein outline -->
+
+    <!-- Sirf is FrameLayout par highlight aayega -->
+    <FrameLayout
+        android:id="@+id/dateHighlight"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="4dp">
+
+        <TextView
+            android:id="@+id/tvDayNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="1"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <!-- Tithi hamesha Date ke niche rahegi -->
+    <TextView
+        android:id="@+id/tvTithiName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="4dp"
+        android:text="Tithi"
+        android:textColor="#757575"
+        android:textSize="10sp"
+        android:maxLines="1" />
+
+</LinearLayout>

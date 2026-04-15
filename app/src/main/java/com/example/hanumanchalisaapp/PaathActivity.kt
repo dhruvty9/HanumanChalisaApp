@@ -1,5 +1,6 @@
 package com.example.hanumanchalisaapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -19,7 +20,7 @@ class PaathActivity : AppCompatActivity() {
     private lateinit var tvLanguage: TextView
     private lateinit var ivMenu: ImageView
     private lateinit var tvPaathTitle: TextView
-    
+
     // List Items
     private lateinit var tvItem1: TextView
     private lateinit var tvItem2: TextView
@@ -33,7 +34,6 @@ class PaathActivity : AppCompatActivity() {
     private lateinit var tvItem10: TextView
     private lateinit var tvItem11: TextView
     private lateinit var tvItem12: TextView
-
     // Drawer Items
     private lateinit var navDrawerDashboard: TextView
     private lateinit var navDrawerPaath: TextView
@@ -48,29 +48,33 @@ class PaathActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // 🔥 Edge-to-edge enable
+        // Edge-to-edge enable
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_paath)
 
-        // Initializing views
+        // 1. Initializing views (Sahi IDs ke saath)
+        initViews()
+
+        // 2. Setup Click Listeners
+        setupDrawerClickListeners()
+        setupMainClickListeners()
+
+        // 3. Window Insets (Status bar gap)
+        val appBarLayout = findViewById<View>(R.id.appBar)
+        ViewCompat.setOnApplyWindowInsetsListener(appBarLayout) { view, insets ->
+            val statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+            view.setPadding(0, statusBarHeight, 0, 0)
+            insets
+        }
+    }
+
+    private fun initViews() {
         drawerLayout = findViewById(R.id.drawerLayout)
         tvLanguage = findViewById(R.id.tvLanguage)
         ivMenu = findViewById(R.id.ivMenu)
         tvPaathTitle = findViewById(R.id.tvPaathTitle)
 
-        tvItem1 = findViewById(R.id.tvItem1)
-        tvItem2 = findViewById(R.id.tvItem2)
-        tvItem3 = findViewById(R.id.tvItem3)
-        tvItem4 = findViewById(R.id.tvItem4)
-        tvItem5 = findViewById(R.id.tvItem5)
-        tvItem6 = findViewById(R.id.tvItem6)
-        tvItem7 = findViewById(R.id.tvItem7)
-        tvItem8 = findViewById(R.id.tvItem8)
-        tvItem9 = findViewById(R.id.tvItem9)
-        tvItem10 = findViewById(R.id.tvItem10)
-        tvItem11 = findViewById(R.id.tvItem11)
-        tvItem12 = findViewById(R.id.tvItem12)
-
+        // Drawer IDs
         navDrawerDashboard = findViewById(R.id.navDrawerDashboard)
         navDrawerPaath = findViewById(R.id.navDrawerPaath)
         navDrawerBhajan = findViewById(R.id.navDrawerBhajan)
@@ -81,21 +85,58 @@ class PaathActivity : AppCompatActivity() {
         navDrawerRaamNaam = findViewById(R.id.navDrawerRaamNaam)
         navDrawerPrivacyPolicy = findViewById(R.id.navDrawerPrivacyPolicy)
 
-        val appBarLayout = findViewById<View>(R.id.appBar)
-        
-        // ✅ Status bar ke niche gap (ONLY AppBar ke liye)
-        ViewCompat.setOnApplyWindowInsetsListener(appBarLayout) { view, insets ->
-            val statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
-            view.setPadding(0, statusBarHeight, 0, 0)
-            insets
+        // List Items (tvItem1, etc.)
+        tvItem1 = findViewById(R.id.tvItem1)
+        // Yahan baki tvItem2 se tvItem12 tak findViewById add karein...
+    }
+
+    private fun setupDrawerClickListeners() {
+        navDrawerDashboard.setOnClickListener {
+            startActivity(Intent(this, HanumanChalisaActivity::class.java))
+            drawerLayout.closeDrawers()
         }
 
-        // ✅ Open Drawer Menu
+        navDrawerPaath.setOnClickListener {
+            startActivity(Intent(this, PaathActivity::class.java))
+            drawerLayout.closeDrawers() // Already here
+        }
+
+        navDrawerBhajan.setOnClickListener {
+             startActivity(Intent(this, BhajanActivity::class.java))
+            drawerLayout.closeDrawers()
+        }
+
+        navDrawerHindiCalander.setOnClickListener {
+            startActivity(Intent(this, HindiCalendarActivity::class.java))
+            drawerLayout.closeDrawers()
+        }
+
+        navDrawerWallpaper.setOnClickListener {
+            startActivity(Intent(this, WallpaperActivity::class.java))
+            drawerLayout.closeDrawers()
+        }
+
+        navDrawerPrivacyPolicy.setOnClickListener {
+         //   startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+            drawerLayout.closeDrawers() }
+        navDrawerRaamNaam.setOnClickListener {
+            startActivity(Intent(this, RaamNaamActivity::class.java))
+            drawerLayout.closeDrawers() }
+        // Baki drawer items ke liye bhi aise hi closeDrawers() laga dein
+    }
+
+    private fun setupMainClickListeners() {
+        // Open Drawer
         ivMenu.setOnClickListener {
             drawerLayout.openDrawer(GravityCompat.END)
         }
 
-        // ✅ Language Dropdown Menu
+        // List item click (Hanuman Chalisa kholne ke liye)
+        tvItem1.setOnClickListener {
+            startActivity(Intent(this, HanumanChalisaActivity::class.java))
+        }
+
+        // Language Dropdown
         tvLanguage.setOnClickListener { view ->
             val popup = PopupMenu(this, view)
             popup.menu.add("English")
@@ -114,7 +155,10 @@ class PaathActivity : AppCompatActivity() {
         }
     }
 
-    private fun setLanguageHindi() {
+
+
+
+private fun setLanguageHindi() {
         tvPaathTitle.text = "पाठ"
         tvItem1.text = "श्री हनुमान चालीसा"
         tvItem2.text = "श्री बजरंग बाण"

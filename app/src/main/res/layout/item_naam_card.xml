@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"> <!-- Yeh match_parent hona zaroori hai -->
+
+    <!-- Yeh asli scroll hai jo screen ke beech mein rahega -->
+    <ImageView
+        android:id="@+id/ivScrollBackground"
+        android:layout_width="match_parent"
+        android:layout_height="450dp"
+        android:layout_marginHorizontal="20dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/button_scroll_selector"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="65dp"
+        android:text="1."
+        android:textColor="@android:color/black"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/ivScrollBackground"
+        app:layout_constraintStart_toStartOf="@id/ivScrollBackground"
+        app:layout_constraintTop_toTopOf="@id/ivScrollBackground" />
+
+    <TextView
+        android:id="@+id/tvEnglishNaam"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="50dp"
+        android:layout_marginTop="30dp"
+        android:gravity="center"
+        android:text="Om Anjaneyaya\nNamaha"
+        android:textColor="@android:color/black"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/ivScrollBackground"
+        app:layout_constraintStart_toStartOf="@id/ivScrollBackground"
+        app:layout_constraintTop_toBottomOf="@id/tvNumber" />
+
+    <TextView
+        android:id="@+id/tvHindiNaam"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="50dp"
+        android:layout_marginTop="25dp"
+        android:gravity="center"
+        android:text="ॐ आञ्जनेयाय नमः"
+        android:textColor="@android:color/black"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/ivScrollBackground"
+        app:layout_constraintStart_toStartOf="@id/ivScrollBackground"
+        app:layout_constraintTop_toBottomOf="@id/tvEnglishNaam" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
