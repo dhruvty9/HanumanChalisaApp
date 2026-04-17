@@ -8,6 +8,15 @@ import androidx.recyclerview.widget.RecyclerView
 
 class NaamAdapter(private val list: List<NaamData>) : RecyclerView.Adapter<NaamAdapter.ViewHolder>() {
 
+    // Language track karne ke liye variable
+    private var selectedLanguage: String = "English"
+
+    // Language badalne ka function
+    fun setLanguage(lang: String) {
+        selectedLanguage = lang
+        notifyDataSetChanged() // List refresh karne ke liye
+    }
+
     class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {
         val tvNum: TextView = v.findViewById(R.id.tvNumber)
         val tvEn: TextView = v.findViewById(R.id.tvEnglishNaam)
@@ -15,7 +24,6 @@ class NaamAdapter(private val list: List<NaamData>) : RecyclerView.Adapter<NaamA
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        // SABSE ZAROORI LINE: Yahan 'parent' aur 'false' hona hi chahiye
         val view = LayoutInflater.from(parent.context).inflate(R.layout.item_naam_card, parent, false)
         return ViewHolder(view)
     }
@@ -23,12 +31,20 @@ class NaamAdapter(private val list: List<NaamData>) : RecyclerView.Adapter<NaamA
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val data = list[position]
         holder.tvNum.text = data.id
-        holder.tvEn.text = data.english
-        holder.tvHi.text = data.hindi
+
+        // Language ke hisaab se show/hide logic
+        if (selectedLanguage == "Hindi") {
+            holder.tvHi.visibility = View.VISIBLE
+            holder.tvHi.text = data.hindi
+            holder.tvEn.visibility = View.GONE
+        } else {
+            holder.tvEn.visibility = View.VISIBLE
+            holder.tvEn.text = data.english
+            holder.tvHi.visibility = View.GONE
+        }
     }
 
     override fun getItemCount(): Int = list.size
 }
 
-// Ye data class isi file ke niche rakhein
 data class NaamData(val id: String, val english: String, val hindi: String)

@@ -19,21 +19,9 @@ class PaathActivity : AppCompatActivity() {
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var tvLanguage: TextView
     private lateinit var ivMenu: ImageView
+    private lateinit var ivLogo: ImageView
     private lateinit var tvPaathTitle: TextView
 
-    // List Items
-    private lateinit var tvItem1: TextView
-    private lateinit var tvItem2: TextView
-    private lateinit var tvItem3: TextView
-    private lateinit var tvItem4: TextView
-    private lateinit var tvItem5: TextView
-    private lateinit var tvItem6: TextView
-    private lateinit var tvItem7: TextView
-    private lateinit var tvItem8: TextView
-    private lateinit var tvItem9: TextView
-    private lateinit var tvItem10: TextView
-    private lateinit var tvItem11: TextView
-    private lateinit var tvItem12: TextView
     // Drawer Items
     private lateinit var navDrawerDashboard: TextView
     private lateinit var navDrawerPaath: TextView
@@ -45,21 +33,16 @@ class PaathActivity : AppCompatActivity() {
     private lateinit var navDrawerRaamNaam: TextView
     private lateinit var navDrawerPrivacyPolicy: TextView
 
+    private val itemTextViews = mutableListOf<TextView>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Edge-to-edge enable
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_paath)
-
-        // 1. Initializing views (Sahi IDs ke saath)
         initViews()
-
-        // 2. Setup Click Listeners
         setupDrawerClickListeners()
         setupMainClickListeners()
 
-        // 3. Window Insets (Status bar gap)
         val appBarLayout = findViewById<View>(R.id.appBar)
         ViewCompat.setOnApplyWindowInsetsListener(appBarLayout) { view, insets ->
             val statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
@@ -72,9 +55,9 @@ class PaathActivity : AppCompatActivity() {
         drawerLayout = findViewById(R.id.drawerLayout)
         tvLanguage = findViewById(R.id.tvLanguage)
         ivMenu = findViewById(R.id.ivMenu)
+        ivLogo = findViewById(R.id.ivLogo)
         tvPaathTitle = findViewById(R.id.tvPaathTitle)
 
-        // Drawer IDs
         navDrawerDashboard = findViewById(R.id.navDrawerDashboard)
         navDrawerPaath = findViewById(R.id.navDrawerPaath)
         navDrawerBhajan = findViewById(R.id.navDrawerBhajan)
@@ -85,9 +68,12 @@ class PaathActivity : AppCompatActivity() {
         navDrawerRaamNaam = findViewById(R.id.navDrawerRaamNaam)
         navDrawerPrivacyPolicy = findViewById(R.id.navDrawerPrivacyPolicy)
 
-        // List Items (tvItem1, etc.)
-        tvItem1 = findViewById(R.id.tvItem1)
-        // Yahan baki tvItem2 se tvItem12 tak findViewById add karein...
+        for (i in 1..12) {
+            val resId = resources.getIdentifier("tvItem$i", "id", packageName)
+            if (resId != 0) {
+                findViewById<TextView>(resId)?.let { itemTextViews.add(it) }
+            }
+        }
     }
 
     private fun setupDrawerClickListeners() {
@@ -117,26 +103,29 @@ class PaathActivity : AppCompatActivity() {
         }
 
         navDrawerPrivacyPolicy.setOnClickListener {
-         //   startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+           startActivity(Intent(this, PrivacyPolicyActivity::class.java))
             drawerLayout.closeDrawers() }
         navDrawerRaamNaam.setOnClickListener {
             startActivity(Intent(this, RaamNaamActivity::class.java))
-            drawerLayout.closeDrawers() }
-        // Baki drawer items ke liye bhi aise hi closeDrawers() laga dein
+            drawerLayout.closeDrawers()
+        }
+
     }
 
     private fun setupMainClickListeners() {
-        // Open Drawer
         ivMenu.setOnClickListener {
             drawerLayout.openDrawer(GravityCompat.END)
         }
 
-        // List item click (Hanuman Chalisa kholne ke liye)
-        tvItem1.setOnClickListener {
-            startActivity(Intent(this, HanumanChalisaActivity::class.java))
+        ivLogo.setOnClickListener {
+            // Static logo, does nothing
         }
 
-        // Language Dropdown
+        itemTextViews.forEachIndexed { index, textView ->
+            textView.setOnClickListener { openPaathDetail(index + 1, textView.text.toString()) }
+            (textView.parent as? View)?.setOnClickListener { openPaathDetail(index + 1, textView.text.toString()) }
+        }
+
         tvLanguage.setOnClickListener { view ->
             val popup = PopupMenu(this, view)
             popup.menu.add("English")
@@ -155,23 +144,34 @@ class PaathActivity : AppCompatActivity() {
         }
     }
 
+    private fun openPaathDetail(id: Int, name: String) {
+        if (id == 6) {
+            // Hanuman Mantra opens dedicated MantraActivity
+            startActivity(Intent(this, MantraActivity::class.java))
+            return
+        }
+        val intent = Intent(this, PaathDetailActivity::class.java)
+        intent.putExtra("ITEM_ID", id)
+        intent.putExtra("PAATH_NAME", name)
+        intent.putExtra("IS_HINDI", tvLanguage.text.toString().contains("Hi"))
+        intent.putExtra("IS_BHAJAN", false)
+        startActivity(intent)
+    }
+
 
 
 
 private fun setLanguageHindi() {
         tvPaathTitle.text = "पाठ"
-        tvItem1.text = "श्री हनुमान चालीसा"
-        tvItem2.text = "श्री बजरंग बाण"
-        tvItem3.text = "संकटमोचन हनुमान अष्टक"
-        tvItem4.text = "श्री हनुमान स्तवन"
-        tvItem5.text = "श्री मारुति स्तोत्रम"
-        tvItem6.text = "श्री हनुमान मंत्र"
-        tvItem7.text = "श्री हनुमान बाहुक"
-        tvItem8.text = "सुंदरकांड पाठ"
-        tvItem9.text = "श्री राम स्तुति"
-        tvItem10.text = "भय प्रकट कृपाला"
-        tvItem11.text = "शिव पंचाक्षर स्तोत्रम"
-        tvItem12.text = "श्री हनुमान आरती"
+        val hindiTitles = arrayOf(
+            "श्री हनुमान चालीसा", "श्री बजरंग बाण", "संकटमोचन हनुमान अष्टक",
+            "श्री हनुमान स्तवन", "श्री मारुति स्तोत्रम", "श्री हनुमान मंत्र",
+            "श्री हनुमान बाहुक", "सुंदरकांड पाठ", "श्री राम स्तुति",
+            "भय प्रकट कृपाला", "शिव पंचाक्षर स्तोत्रम", "श्री हनुमान आरती"
+        )
+        itemTextViews.forEachIndexed { index, textView ->
+            if (index < hindiTitles.size) textView.text = hindiTitles[index]
+        }
 
         navDrawerDashboard.text = "डैशबोर्ड"
         navDrawerPaath.text = "पाठ"
@@ -186,18 +186,15 @@ private fun setLanguageHindi() {
 
     private fun setLanguageEnglish() {
         tvPaathTitle.text = "Paath"
-        tvItem1.text = "Shree Hanuman Chalisa"
-        tvItem2.text = "Shree Bajrang Baan"
-        tvItem3.text = "Sankatmochan Hanuman Ashtak"
-        tvItem4.text = "Shree Hanuman Stavan"
-        tvItem5.text = "Shree Maruti Strotram"
-        tvItem6.text = "Shree Hanuman Mantra"
-        tvItem7.text = "Shree hanuman Bahuk"
-        tvItem8.text = "Sunderkand Paath"
-        tvItem9.text = "Shree Ram Stuti"
-        tvItem10.text = "Bhay Prakat Kripala"
-        tvItem11.text = "Shiv Panchkshar Strotram"
-        tvItem12.text = "Shree hanuman Aarti"
+        val englishTitles = arrayOf(
+            "Shree Hanuman Chalisa", "Shree Bajrang Baan", "Sankatmochan Hanuman Ashtak",
+            "Shree Hanuman Stavan", "Shree Maruti Strotram", "Shree Hanuman Mantra",
+            "Shree hanuman Bahuk", "Sunderkand Paath", "Shree Ram Stuti",
+            "Bhay Prakat Kripala", "Shiv Panchkshar Strotram", "Shree hanuman Aarti"
+        )
+        itemTextViews.forEachIndexed { index, textView ->
+            if (index < englishTitles.size) textView.text = englishTitles[index]
+        }
 
         navDrawerDashboard.text = "Dashboard"
         navDrawerPaath.text = "Paath"

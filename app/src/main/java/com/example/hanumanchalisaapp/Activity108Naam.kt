@@ -1,11 +1,12 @@
 package com.example.hanumanchalisaapp
-
+import android.view.WindowManager
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
+import androidx.core.view.WindowCompat
 import com.example.hanumanchalisaapp.databinding.Activity108NaamBinding
 
 class OneZeroEightNaamActivity : AppCompatActivity() {
@@ -20,6 +21,9 @@ class OneZeroEightNaamActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         // 2. Status Bar Orange karein
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+
         window.statusBarColor = Color.parseColor("#E65100")
         val decorView = window.decorView
         val windowInsetsController = androidx.core.view.WindowInsetsControllerCompat(window, decorView)
@@ -144,7 +148,28 @@ class OneZeroEightNaamActivity : AppCompatActivity() {
         binding.ivMenu.setOnClickListener {
             binding.drawerLayout.openDrawer(GravityCompat.END)
         }
-
+// Language Selector Logic
+        binding.tvLanguage.setOnClickListener { view ->
+            val popup = android.widget.PopupMenu(this, view)
+            popup.menu.add("English")
+            popup.menu.add("Hindi")
+            popup.setOnMenuItemClickListener { menuItem ->
+                val selectedLang = menuItem.title.toString()
+                if (selectedLang == "Hindi") {
+                    binding.tvLanguage.text = "Hi▼"
+                    binding.tvTitle.text = "हनुमान जी के १०८ नाम"
+                    // Adapter ko batayein ki Hindi dikhana hai
+                    (binding.viewPager.adapter as? NaamAdapter)?.setLanguage("Hindi")
+                } else {
+                    binding.tvLanguage.text = "En▼"
+                    binding.tvTitle.text = "108 Names of Hanuman"
+                    // Adapter ko batayein ki English dikhana hai
+                    (binding.viewPager.adapter as? NaamAdapter)?.setLanguage("English")
+                }
+                true
+            }
+            popup.show()
+        }
         setupDrawer()
     }
 

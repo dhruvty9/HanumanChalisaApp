@@ -16,11 +16,11 @@ import androidx.drawerlayout.widget.DrawerLayout
 
 class BhajanActivity : AppCompatActivity() {
 
-    // Main views
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var tvLanguage: TextView
     private lateinit var ivMenu: ImageView
     private lateinit var tvAppTitle: TextView
+    private var isHindi = true 
 
     // List Items
     private lateinit var tvItem1: TextView
@@ -34,26 +34,19 @@ class BhajanActivity : AppCompatActivity() {
     private lateinit var navDrawerDashboard: TextView
     private lateinit var navDrawerPaath: TextView
     private lateinit var navDrawerBhajan: TextView
-    private lateinit var navDrawerHindiCalander: TextView
+    private lateinit var navDrawerRaamNaam: TextView
     private lateinit var navDrawer108Naam: TextView
     private lateinit var navDrawerWallpaper: TextView
     private lateinit var navDrawerSticker: TextView
-    private lateinit var navDrawerRaamNaam: TextView
-    private lateinit var navDrawerPrivacyPolicy: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // 1. Edge-to-edge enable
         WindowCompat.setDecorFitsSystemWindows(window, false)
-
-        // 2. SABSE PEHLE Layout set karein
         setContentView(R.layout.activity_bhajan)
 
-        // 3. Status Bar Color Orange karein
         window.statusBarColor = Color.parseColor("#FF6600")
 
-        // 4. Main Views Initialize karein
+        // Initialize Views
         drawerLayout = findViewById(R.id.drawerLayout)
         tvLanguage = findViewById(R.id.tvLanguage)
         ivMenu = findViewById(R.id.ivMenu)
@@ -66,21 +59,18 @@ class BhajanActivity : AppCompatActivity() {
         tvItem5 = findViewById(R.id.tvItem5)
         tvItem6 = findViewById(R.id.tvItem6)
 
-        // 5. Drawer Items Initialize karein (Directly, kyunki header nahi hai)
+        // Initialize Drawer Items
         navDrawerDashboard = findViewById(R.id.navDrawerDashboard)
         navDrawerPaath = findViewById(R.id.navDrawerPaath)
         navDrawerBhajan = findViewById(R.id.navDrawerBhajan)
-        navDrawerHindiCalander = findViewById(R.id.navDrawerHindiCalander)
+        navDrawerRaamNaam = findViewById(R.id.navDrawerRaamNaam)
         navDrawer108Naam = findViewById(R.id.navDrawer108Naam)
         navDrawerWallpaper = findViewById(R.id.navDrawerWallpaper)
         navDrawerSticker = findViewById(R.id.navDrawerSticker)
-        navDrawerRaamNaam = findViewById(R.id.navDrawerRaamNaam)
-        navDrawerPrivacyPolicy = findViewById(R.id.navDrawerPrivacyPolicy)
 
-        // 6. Click Listeners set karein
         setupDrawerClickListeners()
+        setupBhajanItemListeners()
 
-        // 7. AppBar setup (Status bar ke niche gap ke liye)
         val appBarLayout = findViewById<View>(R.id.appBar)
         ViewCompat.setOnApplyWindowInsetsListener(appBarLayout) { view, insets ->
             val statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
@@ -88,79 +78,72 @@ class BhajanActivity : AppCompatActivity() {
             insets
         }
 
-        // Open Drawer Menu
-        ivMenu.setOnClickListener {
-            drawerLayout.openDrawer(GravityCompat.END)
-        }
+        ivMenu.setOnClickListener { drawerLayout.openDrawer(GravityCompat.END) }
+        findViewById<ImageView>(R.id.ivLogo).setOnClickListener { /* Static Logo */ }
 
-        // Language Dropdown Menu
         tvLanguage.setOnClickListener { view ->
             val popup = PopupMenu(this, view)
             popup.menu.add("English")
             popup.menu.add("Hindi")
             popup.setOnMenuItemClickListener { menuItem ->
-                if (menuItem.title == "Hindi") {
-                    tvLanguage.text = "Hi▼"
-                    setLanguageHindi()
-                } else {
-                    tvLanguage.text = "En▼"
-                    setLanguageEnglish()
-                }
+                isHindi = menuItem.title == "Hindi"
+                tvLanguage.text = if (isHindi) "Hi▼" else "En▼"
+                if (isHindi) setLanguageHindi() else setLanguageEnglish()
                 true
             }
             popup.show()
         }
+        
+        setLanguageHindi() // Default
+    }
+
+    private fun setupBhajanItemListeners() {
+        tvItem1.setOnClickListener { openBhajanDetail(1) }
+        tvItem2.setOnClickListener { openBhajanDetail(2) }
+        tvItem3.setOnClickListener { openBhajanDetail(3) }
+        tvItem4.setOnClickListener { openBhajanDetail(4) }
+        tvItem5.setOnClickListener { openBhajanDetail(5) }
+        tvItem6.setOnClickListener { openBhajanDetail(6) }
+    }
+
+    private fun openBhajanDetail(id: Int) {
+        val intent = Intent(this, PaathDetailActivity::class.java)
+        intent.putExtra("ITEM_ID", id)
+        intent.putExtra("IS_HINDI", isHindi)
+        intent.putExtra("IS_BHAJAN", true) 
+        startActivity(intent)
     }
 
     private fun setupDrawerClickListeners() {
         navDrawerDashboard.setOnClickListener {
             startActivity(Intent(this, HanumanChalisaActivity::class.java))
-            drawerLayout.closeDrawers()
             finish()
         }
-
         navDrawerPaath.setOnClickListener {
             startActivity(Intent(this, PaathActivity::class.java))
-            drawerLayout.closeDrawers()
             finish()
         }
-
+        navDrawerBhajan.setOnClickListener { drawerLayout.closeDrawer(GravityCompat.END) }
+        navDrawerRaamNaam.setOnClickListener {
+            startActivity(Intent(this, RaamNaamActivity::class.java))
+            finish()
+        }
         navDrawer108Naam.setOnClickListener {
             startActivity(Intent(this, OneZeroEightNaamActivity::class.java))
-            drawerLayout.closeDrawers()
             finish()
         }
-
-        navDrawerSticker.setOnClickListener {
-            startActivity(Intent(this, StickerActivity::class.java))
-            drawerLayout.closeDrawers()
-            finish()
-        }
-
         navDrawerWallpaper.setOnClickListener {
             startActivity(Intent(this, WallpaperActivity::class.java))
-            drawerLayout.closeDrawers()
             finish()
         }
-
-        navDrawerBhajan.setOnClickListener {
-            // Isi page par hain
-            drawerLayout.closeDrawers()
-        }
-
-        navDrawerRaamNaam.setOnClickListener {
-            // Agar Ram Naam activity hai toh:
-            // startActivity(Intent(this, RaamNaamActivity::class.java))
-            drawerLayout.closeDrawers()
-        }
-
-        navDrawerPrivacyPolicy.setOnClickListener {
-            drawerLayout.closeDrawers()
+        navDrawerSticker.setOnClickListener {
+            startActivity(Intent(this, StickerActivity::class.java))
+            finish()
         }
     }
 
     private fun setLanguageHindi() {
-        tvAppTitle.text = "भजन"
+        tvAppTitle.text = "भजन" 
         tvItem1.text = "हे दुःख भंजन"
         tvItem2.text = "जय हो जय हो तुम्हारी"
         tvItem3.text = "तूने लंका जलाई करामात"
@@ -171,12 +154,10 @@ class BhajanActivity : AppCompatActivity() {
         navDrawerDashboard.text = "डैशबोर्ड"
         navDrawerPaath.text = "पाठ"
         navDrawerBhajan.text = "भजन"
-        navDrawerHindiCalander.text = "हिंदी कैलेंडर"
+        navDrawerRaamNaam.text = "राम नाम"
         navDrawer108Naam.text = "१०८ नाम"
         navDrawerWallpaper.text = "वॉलपेपर"
         navDrawerSticker.text = "स्टिकर"
-        navDrawerRaamNaam.text = "राम नाम"
-        navDrawerPrivacyPolicy.text = "गोपनीयता नीति"
     }
 
     private fun setLanguageEnglish() {
@@ -191,11 +172,9 @@ class BhajanActivity : AppCompatActivity() {
         navDrawerDashboard.text = "Dashboard"
         navDrawerPaath.text = "Paath"
         navDrawerBhajan.text = "Bhajan"
-        navDrawerHindiCalander.text = "Hindi Calander"
+        navDrawerRaamNaam.text = "Raam Naam"
         navDrawer108Naam.text = "108 Naam"
         navDrawerWallpaper.text = "Wallpaper"
         navDrawerSticker.text = "Sticker"
-        navDrawerRaamNaam.text = "Raam Naam"
-        navDrawerPrivacyPolicy.text = "Privacy Policy"
     }
 }

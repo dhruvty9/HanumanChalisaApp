@@ -80,11 +80,15 @@ class HindiCalendarActivity : AppCompatActivity() {
         binding.navDrawerWallpaper.setOnClickListener {
             startActivity(Intent(this, WallpaperActivity::class.java))
             binding.drawerLayout.closeDrawers() }
-        binding.navDrawerSticker.setOnClickListener { binding.drawerLayout.closeDrawers() }
+        binding.navDrawerSticker.setOnClickListener {
+            startActivity(Intent(this, StickerActivity::class.java))
+            binding.drawerLayout.closeDrawers() }
         binding.navDrawerRaamNaam.setOnClickListener {
             startActivity(Intent(this, RaamNaamActivity::class.java))
             binding.drawerLayout.closeDrawers() }
-        binding.navDrawerPrivacyPolicy.setOnClickListener { binding.drawerLayout.closeDrawers() }
+        binding.navDrawerPrivacyPolicy.setOnClickListener {
+            startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+            binding.drawerLayout.closeDrawers() }
     }
 
     private fun setupMainClickListeners() {

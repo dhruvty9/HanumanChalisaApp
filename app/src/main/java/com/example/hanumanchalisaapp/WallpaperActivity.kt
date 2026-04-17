@@ -97,13 +97,18 @@ class WallpaperActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
-      //  binding.navDrawerSticker.setOnClickListener {
-            //val intent = Intent(this, StickerActivity::class.java)
-            // startActivity(intent)
-          //  finish()
-       // }
+        binding.navDrawerSticker.setOnClickListener {
+            val intent = Intent(this, StickerActivity::class.java)
+             startActivity(intent)
+           finish()
+        }
 
-        // Button click ke baad drawer band hona chahiye
+        binding.navDrawerPrivacyPolicy.setOnClickListener {
+            val intent = Intent(this, PrivacyPolicyActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
         binding.drawerLayout.closeDrawers()
     }
 

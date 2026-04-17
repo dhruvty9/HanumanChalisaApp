@@ -1,0 +1,26 @@
+{
+  "android_play_store_link": "",
+  "sticker_packs": [
+    {
+      "identifier": "hanuman_pack_1",
+      "name": "Hanuman Stickers",
+      "publisher": "Hanuman App",
+      "tray_image_file": "tray_icon.webp",
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "stickers": [
+        { "image_file": "sticker1.webp", "emojis": ["🙏", "🧡"] },
+        { "image_file": "sticker2.webp", "emojis": ["🙏", "🧡"] },
+        { "image_file": "sticker3.webp", "emojis": ["🙏", "🧡"] },
+        { "image_file": "sticker4.webp", "emojis": ["🙏", "🧡"] },
+        { "image_file": "sticker5.webp", "emojis": ["🙏", "🧡"] },
+        { "image_file": "sticker6.webp", "emojis": ["🙏", "🧡"] },
+        { "image_file": "sticker7.webp", "emojis": ["🙏", "🧡"] },
+        { "image_file": "sticker8.webp", "emojis": ["🙏", "🧡"] },
+        { "image_file": "sticker9.webp", "emojis": ["🙏", "🧡"] }
+      ]
+    }
+  ]
+}

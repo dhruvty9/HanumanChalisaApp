@@ -1,7 +1,7 @@
 package com.example.hanumanchalisaapp
-
 import android.content.Intent
 import android.os.Bundle
+
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -16,7 +16,7 @@ class HanumanChalisaActivity : AppCompatActivity() {
     private var isHindi = false
 
     private val chaupaeesHi = arrayOf(
-        "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनऊँ रघुबर बिमल जसु, जो दायकु फल चारि॥",
+        "श्रीguru चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनऊँ रघुबर बिमल जसु, जो दायकु फल चारि॥",
         "बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।\nबल बुद्धि बिद्या देहु मोहिं, हरहु कलेस बिकार॥",
         "जय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुं लोक उजागर॥",
         "रामदूत अतुलित बल धामा।\nअंजनि-पुत्र पवनसुत नामा॥",
@@ -26,23 +26,24 @@ class HanumanChalisaActivity : AppCompatActivity() {
         "की तुम्ह हरि दासन्ह महँ कोई, मोरें हृदय प्रीति अति होई ।\nकी तुम्ह रामु दीन अनुरागी, आयहु मोहि करन बड़भागी ॥"
     )
 
+    private lateinit var dashboardAdapter: RaamNaamOfferAdapter
+    private val dashboardOfferList = mutableListOf<RaamNaamOffer>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        // 1. Splash screen setup
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
 
-        // 2. SABSE PEHLE BINDING INITIALIZE KAREIN
         binding = ActivityHanumanChalisaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 3. Ab baaki saara logic karein
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
+        setupRaamNaamDashboard()
         setupDrawerClickListeners()
         setupMainClickListeners()
+        setupBottomNavbarClicks() 
         updateDailyChaupaee()
 
-        // Window Insets logic
         ViewCompat.setOnApplyWindowInsetsListener(binding.appBarLayout) { view, insets ->
             val statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
             view.setPadding(0, statusBarHeight, 0, 0)
@@ -50,35 +51,81 @@ class HanumanChalisaActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupRaamNaamDashboard() {
+        dashboardAdapter = RaamNaamOfferAdapter(dashboardOfferList)
+        binding.rvDashboardOffers.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
+        binding.rvDashboardOffers.adapter = dashboardAdapter
+
+        // ✅ Default counting set to 0
+        binding.tvCount.text = "0 (०)"
+        
+        // API Call placeholder
+        fetchRaamNaamDataFromServer()
+    }
+
+    private fun fetchRaamNaamDataFromServer() {
+        // TODO: Yahan Retrofit ya kisi bhi API se data fetch karein
+        // Jab API lag jayegi tab counting yahan se update hogi
+        
+        /* Example:
+        yourApiService.getTotalRaamNaam().enqueue(object : Callback<TotalCountResponse> {
+            override fun onResponse(call: Call<TotalCountResponse>, response: Response<TotalCountResponse>) {
+                val serverCount = response.body()?.apiCount ?: 0
+                binding.tvCount.text = "$serverCount (" + toHindiDigits(serverCount) + ")"
+                
+                // Update list also
+                dashboardOfferList.clear()
+                dashboardOfferList.addAll(response.body()?.recentOffers ?: emptyList())
+                dashboardAdapter.notifyDataSetChanged()
+            }
+        })
+        */
+    }
+
+    private fun toHindiDigits(number: Int): String {
+        val hindiDigits = arrayOf('०', '१', '२', '३', '४', '५', '६', '७', '८', '९')
+        return number.toString().map { if (it.isDigit()) hindiDigits[it - '0'] else it }.joinToString("")
+    }
+
+    private fun setupBottomNavbarClicks() {
+        binding.tvNavPaath.setOnClickListener {
+            startActivity(Intent(this, PaathActivity::class.java))
+        }
+        binding.tvNavMantra.setOnClickListener {
+            startActivity(Intent(this, MantraActivity::class.java))
+        }
+        binding.tvNav108Naam.setOnClickListener {
+            startActivity(Intent(this, OneZeroEightNaamActivity::class.java))
+        }
+        binding.tvNavHindiCalendar.setOnClickListener {
+            startActivity(Intent(this, HindiCalendarActivity::class.java))
+        }
+    }
+
     private fun setupDrawerClickListeners() {
         binding.navDrawerDashboard.setOnClickListener {
             binding.drawerLayout.closeDrawers()
         }
-
         binding.navDrawerPaath.setOnClickListener {
             startActivity(Intent(this, PaathActivity::class.java))
             binding.drawerLayout.closeDrawers()
         }
-
         binding.navDrawerBhajan.setOnClickListener {
-            startActivity(Intent(this, BhajanActivity::class.java))
+            startActivity(Intent(this, MantraActivity::class.java))
             binding.drawerLayout.closeDrawers()
         }
-
-        binding.navDrawerHindiCalander.setOnClickListener {
+        binding.navDrawerHindiCalendar.setOnClickListener {
             startActivity(Intent(this, HindiCalendarActivity::class.java))
             binding.drawerLayout.closeDrawers()
         }
-
         binding.navDrawerWallpaper.setOnClickListener {
             startActivity(Intent(this, WallpaperActivity::class.java))
             binding.drawerLayout.closeDrawers()
         }
-
-        // Baki options ke liye bas drawer close karein jab tak activity na bane
         binding.navDrawer108Naam.setOnClickListener {
             startActivity(Intent(this, OneZeroEightNaamActivity::class.java))
-            binding.drawerLayout.closeDrawers() }
+            binding.drawerLayout.closeDrawers()
+        }
         binding.navDrawerSticker.setOnClickListener {
             startActivity(Intent(this, StickerActivity::class.java))
             binding.drawerLayout.closeDrawers()
@@ -87,56 +134,37 @@ class HanumanChalisaActivity : AppCompatActivity() {
             startActivity(Intent(this, RaamNaamActivity::class.java))
             binding.drawerLayout.closeDrawers()
         }
-       // binding.navDrawerPrivacyPolicy.setOnClickListener {
-        //    startActivity(Intent(this, PrivacyPolicyActivity::class.java))
-        //    binding.drawerLayout.closeDrawers() }
+        binding.navDrawerPrivacyPolicy.setOnClickListener {
+            startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+            binding.drawerLayout.closeDrawers()
+        }
     }
 
     private fun setupMainClickListeners() {
-        // Dashboard Buttons Click Logic
         binding.btnPaath.setOnClickListener {
             startActivity(Intent(this, PaathActivity::class.java))
         }
-
         binding.tvBhajan.setOnClickListener {
             startActivity(Intent(this, BhajanActivity::class.java))
         }
-
-        binding.tvHindiCalander.setOnClickListener {
+        binding.tvHindiCalendar.setOnClickListener {
             startActivity(Intent(this, HindiCalendarActivity::class.java))
         }
-
         binding.tvWallpaper.setOnClickListener {
             startActivity(Intent(this, WallpaperActivity::class.java))
         }
-        // Inside setupClickListeners or similar
         binding.tv108Naam.setOnClickListener {
-            val intent = Intent(this, OneZeroEightNaamActivity::class.java)
-            startActivity(intent)
-            binding.drawerLayout.closeDrawers()
-        }
-        binding.tvSticker.setOnClickListener {
-            val intent = Intent(this, StickerActivity::class.java)
-            startActivity(intent)
-            binding.drawerLayout.closeDrawers()
-        }
-
-        binding.btnWrite.setOnClickListener {
-            startActivity(Intent(this, RaamNaamActivity::class.java))
-            binding.drawerLayout.closeDrawers()
+            startActivity(Intent(this, OneZeroEightNaamActivity::class.java))
         }
         binding.tvSticker.setOnClickListener {
             startActivity(Intent(this, StickerActivity::class.java))
-            binding.drawerLayout.closeDrawers()
-       }
-
-
-
-        // Menu and Language Logic
+        }
+        binding.btnWrite.setOnClickListener {
+            startActivity(Intent(this, RaamNaamActivity::class.java))
+        }
         binding.btnMenu.setOnClickListener {
             binding.drawerLayout.openDrawer(androidx.core.view.GravityCompat.END)
         }
-
         binding.tvLanguage.setOnClickListener { view ->
             val popup = android.widget.PopupMenu(this, view)
             popup.menu.add("English")
@@ -164,7 +192,7 @@ class HanumanChalisaActivity : AppCompatActivity() {
             tvDashboardHeader.text = "डैशबोर्ड"
             btnPaath.text = "पाठ"
             tvBhajan.text = "भजन"
-            tvHindiCalander.text = "हिंदी कैलेंडर"
+            tvHindiCalendar.text = "हिंदी कैलेंडर"
             tv108Naam.text = "108 नाम"
             tvWallpaper.text = "वॉलपेपर"
             tvSticker.text = "स्टिकर"
@@ -182,7 +210,7 @@ class HanumanChalisaActivity : AppCompatActivity() {
             tvDashboardHeader.text = "Dashboard"
             btnPaath.text = "Paath"
             tvBhajan.text = "Bhajan"
-            tvHindiCalander.text = "Hindi Calander"
+            tvHindiCalendar.text = "Hindi Calendar"
             tv108Naam.text = "108 Name"
             tvWallpaper.text = "Wallpaper"
             tvSticker.text = "Sticker"

@@ -2,9 +2,11 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.HanumanChalisaApp" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Status bar color -->
-        <item name="android:statusBarColor">@android:color/transparent</item>
+
         <item name="android:windowLightStatusBar">true</item>
 
+        <!-- Ise hata dein ya fir yahan bhi orange color dal dein -->
+        <item name="android:statusBarColor">#FF6600</item>
     </style>
     <style name="CircleImage" parent="">
     <item name="cornerSize">50%</item>
@@ -24,6 +26,32 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
         <item name="android:background">#80FFFFFF</item> <!-- Semi-transparent white -->
+    </style>
+    <style name="MantraHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">15dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">#5D4037</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">italic</item>
+    </style>
+
+    <style name="MantraText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MantraDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginTop">15dp</item>
+        <item name="android:background">#8D6E63</item>
     </style>
 
     <style name="Theme.HanumanChalisaApp" parent="Base.Theme.HanumanChalisaApp" />

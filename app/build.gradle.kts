@@ -5,9 +5,8 @@ plugins {
 
 android {
     namespace = "com.example.hanumanchalisaapp"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk= 36
+
 
     defaultConfig {
         applicationId = "com.example.hanumanchalisaapp"
@@ -30,6 +29,11 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
+    }
+
+    androidResources {
+        noCompress("webp")
     }
 
     compileOptions {
@@ -53,6 +57,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation ("androidx.core:core-splashscreen:1.0.0")
+    implementation ("com.google.code.gson:gson:2.10.1")
     debugImplementation(libs.androidx.ui.tooling)
 
 }
