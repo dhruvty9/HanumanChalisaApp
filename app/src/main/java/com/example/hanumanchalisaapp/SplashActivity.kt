@@ -20,9 +20,9 @@ class SplashActivity : AppCompatActivity() {
         val animation = AnimationUtils.loadAnimation(this, R.anim.splash_anim)
         logo.startAnimation(animation)
 
-        // Delay for 2.5 seconds (2500 ms) and transition to main activity
+        // Delay for 2.5 seconds (2500 ms) and transition to login activity
         Handler(Looper.getMainLooper()).postDelayed({
-            val intent = Intent(this, HanumanChalisaActivity::class.java)
+            val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
             finish() // Close splash activity so it's not in the back stack
         }, 2500)

@@ -58,34 +58,13 @@ class HanumanChalisaActivity : AppCompatActivity() {
 
         // ✅ Default counting set to 0
         binding.tvCount.text = "0 (०)"
-        
-        // API Call placeholder
-        fetchRaamNaamDataFromServer()
-    }
-
-    private fun fetchRaamNaamDataFromServer() {
-        // TODO: Yahan Retrofit ya kisi bhi API se data fetch karein
-        // Jab API lag jayegi tab counting yahan se update hogi
-        
-        /* Example:
-        yourApiService.getTotalRaamNaam().enqueue(object : Callback<TotalCountResponse> {
-            override fun onResponse(call: Call<TotalCountResponse>, response: Response<TotalCountResponse>) {
-                val serverCount = response.body()?.apiCount ?: 0
-                binding.tvCount.text = "$serverCount (" + toHindiDigits(serverCount) + ")"
-                
-                // Update list also
-                dashboardOfferList.clear()
-                dashboardOfferList.addAll(response.body()?.recentOffers ?: emptyList())
-                dashboardAdapter.notifyDataSetChanged()
-            }
-        })
-        */
     }
 
     private fun toHindiDigits(number: Int): String {
         val hindiDigits = arrayOf('०', '१', '२', '३', '४', '५', '६', '७', '८', '९')
         return number.toString().map { if (it.isDigit()) hindiDigits[it - '0'] else it }.joinToString("")
     }
+
 
     private fun setupBottomNavbarClicks() {
         binding.tvNavPaath.setOnClickListener {

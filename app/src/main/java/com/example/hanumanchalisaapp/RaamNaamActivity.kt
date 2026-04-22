@@ -2,6 +2,7 @@ package com.example.hanumanchalisaapp
 
 import android.content.Context
 import android.content.Intent
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
 import android.os.VibrationEffect
@@ -26,6 +27,10 @@ class RaamNaamActivity : AppCompatActivity() {
     private var naamCount = 0
     private lateinit var adapter: RaamNaamOfferAdapter
     private val offerList = mutableListOf<RaamNaamOffer>()
+
+    // 🎵 Ringtone MediaPlayer
+    private var ringtonePlayer: MediaPlayer? = null
+    private var isRingtonePlaying = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -152,6 +157,9 @@ class RaamNaamActivity : AppCompatActivity() {
             updateCounterUI()
             resetLetters()
 
+            // 🎵 Play Jai Shree Ram ringtone (30 seconds)
+            playRingtone()
+
             // ✅ JAB API LAG JAYEGI TAB YE SERVER PAR JAYEGA
             saveOfferToApi(newOffer)
 
@@ -228,5 +236,40 @@ class RaamNaamActivity : AppCompatActivity() {
         binding.tvNavMantra.text = "Mantra"
         binding.tvNav108Naam.text = "108 Naam"
         binding.tvNavHindiCalendar.text = "Hindi Calendar"
+    }
+
+    private fun playRingtone() {
+        // Stop any ongoing ringtone playback
+        if (isRingtonePlaying) {
+            ringtonePlayer?.stop()
+            ringtonePlayer?.reset()
+            isRingtonePlaying = false
+        }
+
+        // Load and play the Jai Shree Ram ringtone
+        ringtonePlayer = MediaPlayer.create(this, R.raw.jai_shree_ram_ringtone)
+        ringtonePlayer?.isLooping = true // Loop the ringtone
+        ringtonePlayer?.start()
+        isRingtonePlaying = true
+
+        // Stop the ringtone after 30 seconds
+        binding.rvOffers.postDelayed({
+            stopRingtone()
+        }, 10000)
+    }
+
+    private fun stopRingtone() {
+        if (isRingtonePlaying) {
+            ringtonePlayer?.stop()
+            ringtonePlayer?.reset()
+            isRingtonePlaying = false
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // Release the ringtone player if it's still playing
+        stopRingtone()
+        ringtonePlayer?.release()
     }
 }

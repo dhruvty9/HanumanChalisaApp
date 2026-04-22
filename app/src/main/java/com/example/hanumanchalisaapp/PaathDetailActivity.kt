@@ -2,6 +2,7 @@ package com.example.hanumanchalisaapp
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -59,7 +60,9 @@ class PaathDetailActivity : AppCompatActivity() {
         if (isBhajan) {
             binding.musicPlayerCard.visibility = android.view.View.GONE
         } else {
-            fetchAudioFromApi(itemId)
+            // Use local/hardcoded audio URL
+            val localAudioUrl = "https://example.com/audio/paath_${itemId}.mp3"
+            setupMediaPlayer(localAudioUrl)
         }
     }
 
@@ -104,11 +107,6 @@ class PaathDetailActivity : AppCompatActivity() {
         })
     }
 
-    private fun fetchAudioFromApi(id: Int) {
-        // Bhajan ho ya Paath, 'id' unique hoga
-        val sampleUrl = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-        setupMediaPlayer(sampleUrl)
-    }
 
     private fun setupMediaPlayer(url: String) {
         try {

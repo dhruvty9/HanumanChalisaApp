@@ -1,12 +1,12 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    id("com.google.gms.google-services")
 }
 
 android {
     namespace = "com.example.hanumanchalisaapp"
-    compileSdk= 36
-
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.hanumanchalisaapp"
@@ -58,6 +58,17 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     implementation ("androidx.core:core-splashscreen:1.0.0")
     implementation ("com.google.code.gson:gson:2.10.1")
+
     debugImplementation(libs.androidx.ui.tooling)
+    implementation("com.android.volley:volley:1.2.1")
+
+    // Firebase
+    implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-auth-ktx")
+
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
 
 }

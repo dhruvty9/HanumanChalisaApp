@@ -2,10 +2,12 @@ package com.example.hanumanchalisaapp
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
@@ -35,6 +37,9 @@ class PaathActivity : AppCompatActivity() {
 
     private val itemTextViews = mutableListOf<TextView>()
 
+
+    private var isHindi = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -49,6 +54,7 @@ class PaathActivity : AppCompatActivity() {
             view.setPadding(0, statusBarHeight, 0, 0)
             insets
         }
+
     }
 
     private fun initViews() {
@@ -131,13 +137,9 @@ class PaathActivity : AppCompatActivity() {
             popup.menu.add("English")
             popup.menu.add("Hindi")
             popup.setOnMenuItemClickListener { menuItem ->
-                if (menuItem.title == "Hindi") {
-                    tvLanguage.text = "Hi▼"
-                    setLanguageHindi()
-                } else {
-                    tvLanguage.text = "En▼"
-                    setLanguageEnglish()
-                }
+                isHindi = menuItem.title == "Hindi"
+                tvLanguage.text = if (isHindi) "Hi▼" else "En▼"
+                if (isHindi) setLanguageHindi() else setLanguageEnglish()
                 true
             }
             popup.show()
@@ -158,10 +160,7 @@ class PaathActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-
-
-
-private fun setLanguageHindi() {
+    private fun setLanguageHindi() {
         tvPaathTitle.text = "पाठ"
         val hindiTitles = arrayOf(
             "श्री हनुमान चालीसा", "श्री बजरंग बाण", "संकटमोचन हनुमान अष्टक",

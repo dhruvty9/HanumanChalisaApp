@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">HanumanChalisaApp</string>
+    <string name="default_web_client_id">330106738498-2bqdm5p4s8oojeo1fu7s293smfahtuv8.apps.googleusercontent.com</string>
+
 </resources>
