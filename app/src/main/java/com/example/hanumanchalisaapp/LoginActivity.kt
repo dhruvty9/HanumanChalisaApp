@@ -36,9 +36,16 @@ class LoginActivity : AppCompatActivity() {
         // Initialize Firebase Auth
         auth = FirebaseAuth.getInstance()
 
-        // Check if user is already signed in
+        // Check if user is already logged in via SharedPreferences
+        val prefs = getSharedPreferences("user_prefs", android.content.Context.MODE_PRIVATE)
+        if (prefs.getBoolean("is_logged_in", false)) {
+            startActivity(Intent(this, HanumanChalisaActivity::class.java))
+            finish()
+            return
+        }
+
+        // Firebase check as fallback
         if (auth.currentUser != null) {
-            // User already signed in, go to main activity
             startActivity(Intent(this, HanumanChalisaActivity::class.java))
             finish()
             return

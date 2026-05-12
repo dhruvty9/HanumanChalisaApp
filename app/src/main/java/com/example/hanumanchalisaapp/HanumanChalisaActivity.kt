@@ -1,8 +1,10 @@
 package com.example.hanumanchalisaapp
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 
 import android.view.View
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
@@ -117,6 +119,9 @@ class HanumanChalisaActivity : AppCompatActivity() {
             startActivity(Intent(this, PrivacyPolicyActivity::class.java))
             binding.drawerLayout.closeDrawers()
         }
+        binding.navDrawerLogout.setOnClickListener {
+            handleLogout()
+        }
     }
 
     private fun setupMainClickListeners() {
@@ -202,5 +207,26 @@ class HanumanChalisaActivity : AppCompatActivity() {
         val calendar = java.util.Calendar.getInstance()
         val dayOfYear = calendar.get(java.util.Calendar.DAY_OF_YEAR)
         binding.tvChaupaee.text = chaupaeesHi[dayOfYear % chaupaeesHi.size]
+    }
+
+    private fun handleLogout() {
+        binding.drawerLayout.closeDrawers()
+        AlertDialog.Builder(this)
+            .setTitle("Logout")
+            .setMessage("Are you sure you want to logout?")
+            .setPositiveButton("Yes, Logout") { _, _ ->
+                // SharedPreferences clear karo
+                getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
+                    .edit()
+                    .clear()
+                    .apply()
+                // Login screen pe bhejo
+                val intent = Intent(this, LoginActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+                finish()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 }

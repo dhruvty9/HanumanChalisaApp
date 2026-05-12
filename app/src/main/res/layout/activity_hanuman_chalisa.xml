@@ -553,6 +553,16 @@
 
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
             <TextView android:id="@+id/navDrawerPrivacyPolicy" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="Privacy Policy" android:textColor="@color/white" android:textSize="16sp" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
+            <TextView
+                android:id="@+id/navDrawerLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="16dp"
+                android:text="Logout"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#55FFFFFF" />
 
         </LinearLayout>

@@ -7,7 +7,7 @@ import retrofit2.Retrofit
 object Retrofitinstance {
     private val retrofit by lazy{
         Retrofit.Builder()
-            .baseUrl("https://api.example.com/")
+            .baseUrl("https://wordcount-backend-85mf.onrender.com/")
             .addConverterFactory(GsonConverterFactory.create()).build()
     }
     val apiinterface by lazy{
